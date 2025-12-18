@@ -1,7 +1,5 @@
 # Rock Paper Scissors Game - Fully Responsive
 
-[Live Demo Here!](https://zflegle3.github.io/rock-paper-scissors-game/)
-
 [Compare Solution with Design Here!](https://www.frontendmentor.io/solutions/responsive-rock-paper-scissors-app-react-sass-javascript-oIuhROoMAQ)
 
 ## Summary
