@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
@@ -128,5 +128,115 @@ describe('App Component', () => {
     
     const stepIndicator = screen.getByTestId('step');
     expect(stepIndicator).toHaveTextContent('true');
+  });
+
+  test('shows rules modal when showRules is called', async () => {
+    render(<App />);
+    
+    const showRulesButton = screen.getByTestId('show-rules-button');
+    userEvent.click(showRulesButton);
+    
+    await waitFor(() => {
+      const rulesModal = screen.getByTestId('rules-modal');
+      expect(rulesModal).toBeInTheDocument();
+    });
+  });
+
+  test('hides rules modal when hideRules is called', async () => {
+    render(<App />);
+    
+    // Show rules modal first
+    const showRulesButton = screen.getByTestId('show-rules-button');
+    userEvent.click(showRulesButton);
+    
+    await waitFor(() => {
+      const rulesModal = screen.getByTestId('rules-modal');
+      expect(rulesModal).toBeInTheDocument();
+    });
+    
+    // Hide rules modal
+    const hideRulesButton = screen.getByTestId('hide-rules-button');
+    userEvent.click(hideRulesButton);
+    
+    await waitFor(() => {
+      const rulesModal = screen.queryByTestId('rules-modal');
+      expect(rulesModal).not.toBeInTheDocument();
+    });
+  });
+
+  test('updates score when updateScore is called with positive value', async () => {
+    render(<App />);
+    
+    const winButton = screen.getByTestId('update-score-win');
+    userEvent.click(winButton);
+    
+    await waitFor(() => {
+      const scoreValue = screen.getByText('1');
+      expect(scoreValue).toBeInTheDocument();
+    });
+  });
+
+  test('updates score when updateScore is called with negative value', async () => {
+    render(<App />);
+    
+    // First add some score
+    const winButton = screen.getByTestId('update-score-win');
+    userEvent.click(winButton);
+    
+    await waitFor(() => {
+      expect(screen.getByText('1')).toBeInTheDocument();
+    });
+    
+    // Then lose
+    const loseButton = screen.getByTestId('update-score-lose');
+    userEvent.click(loseButton);
+    
+    await waitFor(() => {
+      const scoreValue = screen.getByText('0');
+      expect(scoreValue).toBeInTheDocument();
+    });
+  });
+
+  test('score remains unchanged when updateScore is called with 0', async () => {
+    render(<App />);
+    
+    const tieButton = screen.getByTestId('update-score-tie');
+    userEvent.click(tieButton);
+    
+    await waitFor(() => {
+      const scoreValue = screen.getByText('0');
+      expect(scoreValue).toBeInTheDocument();
+    });
+  });
+
+  test('score accumulates correctly with multiple updates', async () => {
+    render(<App />);
+    
+    // Win twice
+    const winButton = screen.getByTestId('update-score-win');
+    userEvent.click(winButton);
+    
+    await waitFor(() => {
+      expect(screen.getByText('1')).toBeInTheDocument();
+    });
+    
+    userEvent.click(winButton);
+    
+    await waitFor(() => {
+      const scoreValue = screen.getByText('2');
+      expect(scoreValue).toBeInTheDocument();
+    });
+  });
+
+  test('step state can be updated by Game component', async () => {
+    render(<App />);
+    
+    const setStepFalseButton = screen.getByTestId('set-step-false');
+    userEvent.click(setStepFalseButton);
+    
+    await waitFor(() => {
+      const stepIndicator = screen.getByTestId('step');
+      expect(stepIndicator).toHaveTextContent('false');
+    });
   });
 });
