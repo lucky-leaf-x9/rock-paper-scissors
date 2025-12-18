@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/static/css/main.cb2b0e30.css",
+    "main.js": "/static/js/main.9babf413.js",
+    "static/js/787.f0d309e9.chunk.js": "/static/js/787.f0d309e9.chunk.js",
+    "static/media/image-rules.svg": "/static/media/image-rules.258b753fb6284dc8ae00c5b2fa7938c0.svg",
+    "static/media/icon-paper.svg": "/static/media/icon-paper.8b57a6b108c1b8ae82931a39b10f96a2.svg",
+    "index.html": "/index.html",
+    "static/media/icon-scissors.svg": "/static/media/icon-scissors.3b1a5d7eb0b2f1fd3e955865ec04d9ed.svg",
+    "static/media/icon-rock.svg": "/static/media/icon-rock.476e90a9646a87bb3645d2f09f4f7fba.svg",
+    "static/media/icon-close.svg": "/static/media/icon-close.bde602ecd1a4e55e0c27137ed651e027.svg",
+    "static/media/bg-triangle.svg": "/static/media/bg-triangle.77c6ca418d3751d8f71789234314a8b9.svg",
+    "main.cb2b0e30.css.map": "/static/css/main.cb2b0e30.css.map",
+    "main.9babf413.js.map": "/static/js/main.9babf413.js.map",
+    "787.f0d309e9.chunk.js.map": "/static/js/787.f0d309e9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.cb2b0e30.css",
+    "static/js/main.9babf413.js"
+  ]
+}
